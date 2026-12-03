@@ -84,12 +84,18 @@ test('public navigation keeps its geometry across pages, themes, languages and h
     const pricingLink=page.locator('.ace-unified-header').getByRole('link',{name:'模型价格',exact:true});
     const target=new URL(await pricingLink.getAttribute('href'));
     await page.goto(origin+target.pathname);
+    const modelHeadings=page.getByRole('heading',{level:3});
+    const geminiHeadings=page.getByRole('heading',{level:3,name:/^gemini-/i});
+    await geminiHeadings.first().waitFor();
+    const expectedGemini=await geminiHeadings.allTextContents();
+    assert.ok(await modelHeadings.count()>expectedGemini.length,'all channels must include a non-Gemini model');
     await page.getByRole('button',{name:'Gemini',exact:true}).click();
     await page.getByRole('button',{name:'Gemini',exact:true,pressed:true}).waitFor();
-    await page.getByRole('heading',{name:'gemini-3.1-flash-lite',exact:true}).waitFor();
-    assert.ok((await page.locator('h3').allTextContents()).every(name=>name.startsWith('gemini-')));
+    assert.deepEqual(await modelHeadings.allTextContents(),expectedGemini);
     await page.reload();
-    await page.getByRole('heading',{name:'gemini-3.1-flash-lite',exact:true}).waitFor();
+    await page.getByRole('button',{name:'Gemini',exact:true,pressed:true}).waitFor();
+    await geminiHeadings.first().waitFor();
+    assert.deepEqual(await modelHeadings.allTextContents(),expectedGemini);
    }
    await context.close();
   }
