@@ -1566,7 +1566,55 @@ window.ACECODE_HELP_INDEX = [
     "title": "扩展开发",
     "url": "extension-development.html",
     "description": "优先在现有模块边界内扩展能力，复用工具、命令和渠道协议，补齐相应的错误与生命周期处理。",
-    "text": "添加工具与命令 内置工具通常在 src/tool 下定义工厂函数，返回 ToolImpl：definition 描述名称、用途和 JSON 参数，execute 接收参数文本与 ToolContext，返回 ToolResult。is_read_only 必须符合真实副作用，不能为绕过确认把写操作标为只读。 参考已有小工具，提取参数校验和核心逻辑。 复用 ToolArgsParser、错误、路径与会话辅助函数，限制作用范围。 注册到适用的工具清单；有环境依赖时只在能力可用时暴露。 提供可读结果与结构化摘要，必要时附带差异和元数据。 测试合法输入、缺参、错误路径、取消和权限边界。 C++ · 工具工厂结构示意，不是可直接编译的完整工具 复制 // 结构示意：具体定义与处理函数需在对应模块实现。 ToolImpl create_example_tool() { ToolImpl impl; impl.definition = make_example_definition(); impl.execute = execute_example; impl.is_read_only = true; // 仅适用于确实没有写入副作用的实现 impl.source = ToolSource::Builtin; return impl; } 斜杠命令通过 CommandRegistry 注册 SlashCommand，处理函数接收 CommandContext 与参数。需要复用模型输入时使用已有提交辅助函数；界面专属操作通过对应回调进入 TUI 管理面板。 桌面/Web 的内置命令还经过独立的支持清单、请求解析和前端路由。只在 TUI 注册命令不会自动得到所有前端行为，修改时同时检查 builtin_command_handler、commands_handler 和 builtinCommandRouting。涉及持久数据或 API 的变动应同步协议与兼容性测试。 渠道插件协议 Channel v1 插件是独立可执行程序，用 manifest 描述启动方式。ACECode 每次生命周期请求启动一次该程序，向 stdin 写入一条以换行结束的 JSON，读取 stdout 上的 channel.status；标准输出不要混入调试日志。 channel-plugin.json · 使用实际可执行文件与工作目录 复制 { \"schema\": \"acecode.channel-plugin.v1\", \"name\": \"example-channel\", \"transport\": \"stdio\", \"command\": \"/absolute/path/to/channel-helper\", \"args\": [], \"cwd\": \"/absolute/path/to/plugin\", \"timeout_ms\": 10000 } 激活消息 channel.activate 包含 protocol_version、session_id、入站 URL、认证头与 Token、出站偏好和 settings。插件完成自身准备后返回连接状态及 Webhook 地址： 激活结果示例 · 地址必须由插件实际提供 复制 { \"type\": \"channel.status\", \"state\": \"connected\", \"already_running\": false, \"binding_token\": \"opaque-current-binding\", \"outbound\": { \"mode\": \"webhook\", \"url\": \"http://127.0.0.1:39001/messages\" } } 激活应当幂等。可选 binding_token 必须为非空字符串，ACECode 会在对应 channel.deactivate 中原样回传。插件解除绑定时同时核对 session_id 与 binding_token，防止延迟清理误断开新连接。 旧插件可以不返回 binding_token；返回空串或非字符串会被视为非法状态。daemon 正常关闭会保留托管绑定以便恢复，显式 /rc off 才走当前绑定的解除流程。不能把一次辅助进程退出等同于渠道服务已经永久关闭。 测试至少覆盖重复激活、失败返回、超时、同会话重新绑定、迟到解除和认证错误。协议细节见 渠道插件协议 ；用户配置入口见 消息渠道与远程控制 。"
+    "text": "插件开发：从零制作一个斜杠命令 用三个文本文件做一个项目导览插件，安装后输入 /project-brief:brief，就能让 ACECode 根据当前仓库回答问题。 创建插件目录和清单 在工作目录中新建 project-brief 文件夹，按下面的路径保存三个 UTF-8 文本文件。也可以 下载完整示例 ZIP ，直接跳到安装步骤。 目录结构 复制 project-brief/ .acecode-plugin/plugin.json skills/overview/SKILL.md commands/brief.md 清单中的 name 决定命令前缀，使用以小写字母开头的字母、数字和连字符。 displayName 是插件页显示的名称。 .acecode-plugin/plugin.json 复制 { \"name\": \"project-brief\", \"displayName\": \"项目导览\", \"version\": \"1.0.0\", \"description\": \"根据当前项目的文件和文档生成简短导览。\" } 编写技能和命令 技能写明模型该如何完成任务。下面的技能会在插件名下注册为 project-brief:overview 。 skills/overview/SKILL.md 复制 --- name: overview description: 根据当前仓库的 README 和构建配置，为新加入的开发者介绍项目。 --- 先阅读项目说明和实际存在的构建配置。按用户关心的主题整理信息， 给出对应的文件路径。若找不到启动或测试命令，标明待确认。 命令文件名决定用户输入的命令。 commands/brief.md 对应 /project-brief:brief ，正文中的 $ARGUMENTS 会替换为命令后面的整段文字。 commands/brief.md 复制 --- description: 按指定主题介绍当前项目 --- 使用 project-brief:overview 技能介绍当前项目。 本次关注的主题是 $ARGUMENTS。没有指定主题时，介绍入口、启动方式和测试。 本地校验、安装与试用 在 project-brief 的上一级目录运行以下命令。 validate 会列出可识别的组件， add 会安装一份副本。修改源文件后，再执行一次校验和安装即可测试新版。 终端 复制 acecode plugin validate ./project-brief acecode plugin add ./project-brief acecode plugin show project-brief 详情中应能看到技能 project-brief:overview 和命令 project-brief:brief 。在已配置模型的 ACECode 会话中打开一个有 README 的项目，发送下面这条消息。回答应给出项目中实际存在的启动命令和文件路径，或标出缺少的信息。 ACECode 会话 复制 /project-brief:brief 怎样启动项目？ 如果会话里找不到命令，在当前工作区的插件页确认「项目导览」已启用。用桌面版也可以从「插件 → 添加 → 上传插件」选择同一文件夹或 ZIP，查看检查结果并安装。 打包、内网分发与工坊上架 从插件目录内运行 Python 3 的标准库打包命令。显式列入 .acecode-plugin 可以保留隐藏的清单目录。压缩包写到上一级，最后一行检查的是将要分发的 ZIP。 终端 复制 cd project-brief python -m zipfile -c ../project-brief-1.0.0.zip .acecode-plugin skills commands acecode plugin validate ../project-brief-1.0.0.zip 内网同事收到 ZIP 后，可以从插件页安装，也可以在 ZIP 所在目录执行 acecode plugin add ./project-brief-1.0.0.zip 。这个示例的运行只依赖 ACECode 和会话配置的模型。 要让团队从「官方插件」安装，请将验证过的 ZIP 交给工坊维护者。自托管工坊从服务程序旁的 bundled-plugins/ 导入 ZIP，重启工坊后，在 /api/plugins 核对插件名、版本及 SHA-256。已上架的包如有改动，要先提高 version 再打包。客户端从更新源的主机和端口加 10000 推导工坊地址，例如更新源端口 7777 对应工坊端口 17777。 把已有技能移植为插件 已有 Codex 技能时，可先把 SKILL.md 和它用到的脚本、模板一起放到 skills/<技能名>/ ，再补上插件清单。在技能正文里用 ${CLAUDE_SKILL_DIR} 引用同目录资源，安装后 ACECode 会替换成实际路径。 逐项核对原技能调用的工具和服务。纯文本流程通常可以直接迁移，依赖外部系统的调用要接到 ACECode 可用的工具或 MCP 服务器 ，并在插件说明里写明运行依赖。执行 validate 后检查兼容性报告中的忽略项和待修项，再试一次真实任务。 可从「官方插件」对照三个例子。方案推演的 /plan-review:review 用命令启动逐题讨论，README 生成的 /readme-writer:write 让模型读取项目文件，计算器的 calculator:calculate 技能则调用包内的 Python 脚本。更多组件和清单字段见 插件格式参考 。 添加工具与命令 内置工具通常在 src/tool 下定义工厂函数，返回 ToolImpl：definition 描述名称、用途和 JSON 参数，execute 接收参数文本与 ToolContext，返回 ToolResult。is_read_only 必须符合真实副作用，不能为绕过确认把写操作标为只读。 参考已有小工具，提取参数校验和核心逻辑。 复用 ToolArgsParser、错误、路径与会话辅助函数，限制作用范围。 注册到适用的工具清单；有环境依赖时只在能力可用时暴露。 提供可读结果与结构化摘要，必要时附带差异和元数据。 测试合法输入、缺参、错误路径、取消和权限边界。 C++ · 工具工厂结构示意，不是可直接编译的完整工具 复制 // 结构示意：具体定义与处理函数需在对应模块实现。 ToolImpl create_example_tool() { ToolImpl impl; impl.definition = make_example_definition(); impl.execute = execute_example; impl.is_read_only = true; // 仅适用于确实没有写入副作用的实现 impl.source = ToolSource::Builtin; return impl; } 斜杠命令通过 CommandRegistry 注册 SlashCommand，处理函数接收 CommandContext 与参数。需要复用模型输入时使用已有提交辅助函数；界面专属操作通过对应回调进入 TUI 管理面板。 桌面/Web 的内置命令还经过独立的支持清单、请求解析和前端路由。只在 TUI 注册命令不会自动得到所有前端行为，修改时同时检查 builtin_command_handler、commands_handler 和 builtinCommandRouting。涉及持久数据或 API 的变动应同步协议与兼容性测试。 渠道插件协议 Channel v1 插件是独立可执行程序，用 manifest 描述启动方式。ACECode 每次生命周期请求启动一次该程序，向 stdin 写入一条以换行结束的 JSON，读取 stdout 上的 channel.status；标准输出不要混入调试日志。 channel-plugin.json · 使用实际可执行文件与工作目录 复制 { \"schema\": \"acecode.channel-plugin.v1\", \"name\": \"example-channel\", \"transport\": \"stdio\", \"command\": \"/absolute/path/to/channel-helper\", \"args\": [], \"cwd\": \"/absolute/path/to/plugin\", \"timeout_ms\": 10000 } 激活消息 channel.activate 包含 protocol_version、session_id、入站 URL、认证头与 Token、出站偏好和 settings。插件完成自身准备后返回连接状态及 Webhook 地址： 激活结果示例 · 地址必须由插件实际提供 复制 { \"type\": \"channel.status\", \"state\": \"connected\", \"already_running\": false, \"binding_token\": \"opaque-current-binding\", \"outbound\": { \"mode\": \"webhook\", \"url\": \"http://127.0.0.1:39001/messages\" } } 激活应当幂等。可选 binding_token 必须为非空字符串，ACECode 会在对应 channel.deactivate 中原样回传。插件解除绑定时同时核对 session_id 与 binding_token，防止延迟清理误断开新连接。 旧插件可以不返回 binding_token；返回空串或非字符串会被视为非法状态。daemon 正常关闭会保留托管绑定以便恢复，显式 /rc off 才走当前绑定的解除流程。不能把一次辅助进程退出等同于渠道服务已经永久关闭。 测试至少覆盖重复激活、失败返回、超时、同会话重新绑定、迟到解除和认证错误。协议细节见 渠道插件协议 ；用户配置入口见 消息渠道与远程控制 。"
+  },
+  {
+    "page": "扩展开发",
+    "group": "开发者",
+    "title": "插件开发：从零制作一个斜杠命令",
+    "url": "extension-development.html#plugin-development",
+    "description": "用三个文本文件做一个项目导览插件，安装后输入 /project-brief:brief，就能让 ACECode 根据当前仓库回答问题。",
+    "text": "用三个文本文件做一个项目导览插件，安装后输入 /project-brief:brief，就能让 ACECode 根据当前仓库回答问题。"
+  },
+  {
+    "page": "扩展开发",
+    "group": "开发者",
+    "title": "创建插件目录和清单",
+    "url": "extension-development.html#plugin-files",
+    "description": "在工作目录中新建 project-brief 文件夹，按下面的路径保存三个 UTF-8 文本文件。也可以 下载完整示例 ZIP ，直接跳到安装步骤。 目录结构 复制 project-brief/ .acecode-plugin/plugin.json",
+    "text": "在工作目录中新建 project-brief 文件夹，按下面的路径保存三个 UTF-8 文本文件。也可以 下载完整示例 ZIP ，直接跳到安装步骤。 目录结构 复制 project-brief/ .acecode-plugin/plugin.json skills/overview/SKILL.md commands/brief.md 清单中的 name 决定命令前缀，使用以小写字母开头的字母、数字和连字符。 displayName 是插件页显示的名称。 .acecode-plugin/plugin.json 复制 { \"name\": \"project-brief\", \"displayName\": \"项目导览\", \"version\": \"1.0.0\", \"description\": \"根据当前项目的文件和文档生成简短导览。\" }"
+  },
+  {
+    "page": "扩展开发",
+    "group": "开发者",
+    "title": "编写技能和命令",
+    "url": "extension-development.html#plugin-skill-command",
+    "description": "技能写明模型该如何完成任务。下面的技能会在插件名下注册为 project-brief:overview 。 skills/overview/SKILL.md 复制 --- name: overview description: 根据当前仓库的 REA",
+    "text": "技能写明模型该如何完成任务。下面的技能会在插件名下注册为 project-brief:overview 。 skills/overview/SKILL.md 复制 --- name: overview description: 根据当前仓库的 README 和构建配置，为新加入的开发者介绍项目。 --- 先阅读项目说明和实际存在的构建配置。按用户关心的主题整理信息， 给出对应的文件路径。若找不到启动或测试命令，标明待确认。 命令文件名决定用户输入的命令。 commands/brief.md 对应 /project-brief:brief ，正文中的 $ARGUMENTS 会替换为命令后面的整段文字。 commands/brief.md 复制 --- description: 按指定主题介绍当前项目 --- 使用 project-brief:overview 技能介绍当前项目。 本次关注的主题是 $ARGUMENTS。没有指定主题时，介绍入口、启动方式和测试。"
+  },
+  {
+    "page": "扩展开发",
+    "group": "开发者",
+    "title": "本地校验、安装与试用",
+    "url": "extension-development.html#plugin-test",
+    "description": "在 project-brief 的上一级目录运行以下命令。 validate 会列出可识别的组件， add 会安装一份副本。修改源文件后，再执行一次校验和安装即可测试新版。 终端 复制 acecode plugin validate ./projec",
+    "text": "在 project-brief 的上一级目录运行以下命令。 validate 会列出可识别的组件， add 会安装一份副本。修改源文件后，再执行一次校验和安装即可测试新版。 终端 复制 acecode plugin validate ./project-brief acecode plugin add ./project-brief acecode plugin show project-brief 详情中应能看到技能 project-brief:overview 和命令 project-brief:brief 。在已配置模型的 ACECode 会话中打开一个有 README 的项目，发送下面这条消息。回答应给出项目中实际存在的启动命令和文件路径，或标出缺少的信息。 ACECode 会话 复制 /project-brief:brief 怎样启动项目？ 如果会话里找不到命令，在当前工作区的插件页确认「项目导览」已启用。用桌面版也可以从「插件 → 添加 → 上传插件」选择同一文件夹或 ZIP，查看检查结果并安装。"
+  },
+  {
+    "page": "扩展开发",
+    "group": "开发者",
+    "title": "打包、内网分发与工坊上架",
+    "url": "extension-development.html#plugin-distribute",
+    "description": "从插件目录内运行 Python 3 的标准库打包命令。显式列入 .acecode-plugin 可以保留隐藏的清单目录。压缩包写到上一级，最后一行检查的是将要分发的 ZIP。 终端 复制 cd project-brief python -m zipf",
+    "text": "从插件目录内运行 Python 3 的标准库打包命令。显式列入 .acecode-plugin 可以保留隐藏的清单目录。压缩包写到上一级，最后一行检查的是将要分发的 ZIP。 终端 复制 cd project-brief python -m zipfile -c ../project-brief-1.0.0.zip .acecode-plugin skills commands acecode plugin validate ../project-brief-1.0.0.zip 内网同事收到 ZIP 后，可以从插件页安装，也可以在 ZIP 所在目录执行 acecode plugin add ./project-brief-1.0.0.zip 。这个示例的运行只依赖 ACECode 和会话配置的模型。 要让团队从「官方插件」安装，请将验证过的 ZIP 交给工坊维护者。自托管工坊从服务程序旁的 bundled-plugins/ 导入 ZIP，重启工坊后，在 /api/plugins 核对插件名、版本及 SHA-256。已上架的包如有改动，要先提高 version 再打包。客户端从更新源的主机和端口加 10000 推导工坊地址，例如更新源端口 7777 对应工坊端口 17777。"
+  },
+  {
+    "page": "扩展开发",
+    "group": "开发者",
+    "title": "把已有技能移植为插件",
+    "url": "extension-development.html#plugin-porting",
+    "description": "已有 Codex 技能时，可先把 SKILL.md 和它用到的脚本、模板一起放到 skills/<技能名>/ ，再补上插件清单。在技能正文里用 ${CLAUDE_SKILL_DIR} 引用同目录资源，安装后 ACECode 会替换成实际路径。 逐项核",
+    "text": "已有 Codex 技能时，可先把 SKILL.md 和它用到的脚本、模板一起放到 skills/<技能名>/ ，再补上插件清单。在技能正文里用 ${CLAUDE_SKILL_DIR} 引用同目录资源，安装后 ACECode 会替换成实际路径。 逐项核对原技能调用的工具和服务。纯文本流程通常可以直接迁移，依赖外部系统的调用要接到 ACECode 可用的工具或 MCP 服务器 ，并在插件说明里写明运行依赖。执行 validate 后检查兼容性报告中的忽略项和待修项，再试一次真实任务。 可从「官方插件」对照三个例子。方案推演的 /plan-review:review 用命令启动逐题讨论，README 生成的 /readme-writer:write 让模型读取项目文件，计算器的 calculator:calculate 技能则调用包内的 Python 脚本。更多组件和清单字段见 插件格式参考 。"
   },
   {
     "page": "扩展开发",
