@@ -5,6 +5,8 @@ from urllib.parse import unquote, urlparse
 import json
 import re
 
+from update_manifest import update_bytes
+
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 CDN_HOST = "acecodedownload.b-cdn.net"
@@ -55,7 +57,9 @@ for path in DIST.rglob("*"):
         errors.append(f"File exceeds GitHub regular file limit: {path}")
     if path.name.startswith(".env") or path.suffix in {".sqlite", ".pem", ".key"}:
         errors.append(f"Unexpected private/configuration file: {path}")
-manifest = json.loads((DIST / "aceupdate.json").read_text(encoding="utf-8"))
+manifest = json.loads((DIST / "data/aceupdate.json").read_bytes())
+if (DIST / "aceupdate.json").read_bytes() != update_bytes(manifest):
+    errors.append("Self-update manifest does not match the public download catalog")
 for release in manifest["releases"]:
     for asset in release["packages"]:
         url = urlparse(asset["url"])

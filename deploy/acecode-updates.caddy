@@ -1,0 +1,12 @@
+    # Versioned ACECode self-update ZIPs only. The CDN maps v*/ to GitHub Releases.
+    @ace_update_zip {
+        method GET HEAD
+        path_regexp acezip ^/(?:aupdate/)?(v[0-9]+\.[0-9]+\.[0-9]+/(?:acecode-windows-(?:x64|arm64)|ACECode-[0-9]+\.[0-9]+\.[0-9]+-macos-(?:x64|arm64)-update|acecode-[0-9]+\.[0-9]+\.[0-9]+-linux-(?:x64|arm64)-update)\.zip)$
+    }
+    redir @ace_update_zip https://acecodedownload.b-cdn.net/{re.acezip.1} 302
+
+    @ace_update_alias {
+        method GET HEAD
+        path /aupdate/aceupdate.json
+    }
+    rewrite @ace_update_alias /aceupdate.json

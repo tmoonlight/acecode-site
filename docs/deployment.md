@@ -18,6 +18,24 @@ GitHub Pages 项目继承账号已有博客域名，源地址为
 Bunny 默认源站使用此地址；`/v*/...` 文件请求覆盖到 GitHub Releases，
 `/api/key-usage/pricing` 只回源公开模型价格接口。账户 API 不进入缓存配置。
 
+## 客户端升级
+
+`public/aceupdate.json` 仍是 GitHub Releases 导出的完整目录。构建时
+`scripts/assemble.py` 将其发布到 `/data/aceupdate.json`，供首页和下载页使用。
+同一次构建生成根目录 `/aceupdate.json`，客户端默认读取
+`https://acecode.cc/aceupdate.json`，兼容 `/aupdate/aceupdate.json`。
+
+客户端只接收正式版的 Windows ZIP、macOS 更新 ZIP 和 Linux 更新 ZIP。
+Linux 使用能力目标 `linux-*-updater-v1`。包的相对路径含发布标签，例如
+`v1.0.49/acecode-windows-x64.zip`。大小和 SHA-256 来自完整目录。
+历史版本按可用平台保留，最新正式版缺少任一架构的升级包会中止构建。
+
+将 [升级路由](../deploy/acecode-updates.caddy) 放在 `acecode.cc` 的
+`@ace_cdn_public` 之前，保留原有 `/aceupdate.json` 和 `/data/*` 反代。
+Caddy 校验后热加载。仅匹配指定格式的 GET/HEAD 包请求，302 至固定 Bunny
+域名，由 Bunny 回源 GitHub Releases。检查根路径和兼容路径的清单一致、
+版本化 ZIP 的最终域名及 SHA-256。回退时先恢复站点上一版，再撤销新增路由。
+
 ## 发布与数据
 
 下载清单在构建时由公开 GitHub Releases 资产生成，保留精确资产名、
@@ -30,7 +48,7 @@ HTML/版本清单使用短缓存，安装包路径带固定版本并使用长缓
 `refresh-public-downloads.yml`，使用仅限本站的 SSH 部署密钥更新公开清单
 和 `public/data/release-source.json`，触发本站 push 部署。
 生成器使用 `--require-tag <tag> --releases-only` 校验目标版本的核心资产、
-SHA-256 和校验文件；失败不推送。同步后等待 CDN 清单哈希与提交内容一致。
+SHA-256 和校验文件；失败不推送。同步后核对 CDN 下载目录和官网升级清单的 SHA-256。
 重复运行没有内容变化时不创建空提交。
 
 维护时可在 ACECode Actions 中重跑网站同步任务，或手动触发该工作流并填写
@@ -155,7 +173,7 @@ React 的 `ThemeProvider` 订阅该状态，保留原来的配色方案设置。
 
 ## 首页下载与视频
 
-首页下载按钮读取同源 `aceupdate.json` 的最新正式版，按浏览器平台和可用的
+首页下载按钮读取同源 `/data/aceupdate.json` 的最新正式版，按浏览器平台和可用的
 架构提示选择完整安装包（Windows ZIP、macOS PKG、Linux TAR.GZ），不会选择
 增量更新包。版本号随现有发布清单自动更新；手机、缺失架构或清单读取失败时
 保留下载页入口。右侧的历史版本按钮始终进入完整下载页。

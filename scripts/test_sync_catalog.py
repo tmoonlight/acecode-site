@@ -49,7 +49,8 @@ class CatalogTest(unittest.TestCase):
                 sync_catalog.validate_release([value], "v1.2.3")
 
     def test_cdn_waits_for_actual_bytes_and_fails_when_stale(self):
-        body = json.dumps({"latest": "1.2.3"}).encode()
+        body = (Path(__file__).resolve().parents[1] / "public/aceupdate.json").read_bytes()
+        updater = wait_for_catalog.update_bytes(json.loads(body))
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "catalog.json"
             path.write_bytes(body)
@@ -57,7 +58,11 @@ class CatalogTest(unittest.TestCase):
                 fetch.return_value.__enter__.return_value.read.return_value = b"stale"
                 with self.assertRaisesRegex(RuntimeError, "did not reach"):
                     wait_for_catalog.wait_for_catalog(path, timeout=0)
-                fetch.return_value.__enter__.return_value.read.return_value = body
+                read = fetch.return_value.__enter__.return_value.read
+                read.side_effect = [body, b"stale"]
+                with self.assertRaisesRegex(RuntimeError, "acecode.cc/aceupdate.json"):
+                    wait_for_catalog.wait_for_catalog(path, timeout=0)
+                read.side_effect = [body, updater]
                 wait_for_catalog.wait_for_catalog(path, timeout=0)
 
 

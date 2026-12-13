@@ -13,7 +13,7 @@ import {getSiteLanguage, subscribeSiteLanguage} from '../../acemodel/assets/site
 
   const doc = document;
   const root = doc.documentElement;
-  const MANIFEST_URL = new URL(root.dataset.manifest || '../aceupdate.json', location.href);
+  const MANIFEST_URL = new URL(root.dataset.manifest || '../data/aceupdate.json', location.href);
   const FILE_BASE = new URL(root.dataset.fileBase || '../', location.href);
   const RELEASES_URL = 'https://github.com/tmoonlight/acecode/releases';
   const PAGE_SIZE = 20;

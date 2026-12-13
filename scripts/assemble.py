@@ -3,12 +3,18 @@ import json
 import re
 import shutil
 
+from update_manifest import update_bytes
+
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 app = DIST / "_app/index.html"
 if not app.exists():
     raise SystemExit("Build frontend before assembling the static site")
 shutil.copytree(ROOT / "public", DIST, dirs_exist_ok=True)
+# Keep manual downloads separate from schema-1 updater ZIPs.
+catalog = DIST / "data/aceupdate.json"
+shutil.copyfile(ROOT / "public/aceupdate.json", catalog)
+(DIST / "aceupdate.json").write_bytes(update_bytes(json.loads(catalog.read_bytes())))
 template = app.read_text(encoding="utf-8")
 for route, title in [
     ("key-usage/pricing", "模型价格 · ACECode"),
