@@ -7,7 +7,7 @@
       "tag": "v1.0.50",
       "published_at": "2026-12-13T13:16:27Z",
       "prerelease": false,
-      "notes": "## What's Changed\n* Integrate CSV table preview and pending changes for v1.0.50 by @shaohaozhi286 in https://github.com/tmoonlight/acecode/pull/246\n* Release v1.0.50 by @shaohaozhi286 in https://github.com/tmoonlight/acecode/pull/247\n\n\n**Full Changelog**: https://github.com/tmoonlight/acecode/compare/v1.0.49...v1.0.50",
+      "notes": "1. CSV 文件默认用 Excel 表格预览，可切换到文本编辑，随时查看尚未保存的修改。\n2. 支持从系统拖入文件和文件夹。详情面板用「＋ → 文件」并排打开多个文件，切换时保留草稿。\n3. 回合末尾的文件卡片只展示本轮交付的文件，引用旧文档时仍可直接打开链接。\n4. 顾问的开启和关闭记录在会话中，设置顾问后仍可在首次发送消息前选择工作树。\n5. 默认从 HTTPS 地址获取更新，主题、插件工坊和反馈服务继续使用原有入口。\n\n## What's Changed\n* Integrate CSV table preview and pending changes for v1.0.50 by @shaohaozhi286 in https://github.com/tmoonlight/acecode/pull/246\n* Release v1.0.50 by @shaohaozhi286 in https://github.com/tmoonlight/acecode/pull/247\n\n\n**Full Changelog**: https://github.com/tmoonlight/acecode/compare/v1.0.49...v1.0.50",
       "packages": [
         {
           "file": "acecode-1.0.50-linux-arm64-update.zip",
