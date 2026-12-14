@@ -7,7 +7,7 @@
       "tag": "v1.0.51",
       "published_at": "2026-12-13T18:05:24Z",
       "prerelease": false,
-      "notes": "## What's Changed\n* 解决Linux wayland桌面环境中，任务栏和窗口图标不是程序图标是窗口管理器默认图标的问题。 by @xxNull-lsk in https://github.com/tmoonlight/acecode/pull/248\n* Keep startup responsive and restore official workshop and feedback routing by @shaohaozhi286 in https://github.com/tmoonlight/acecode/pull/249\n* Release v1.0.51 by @shaohaozhi286 in https://github.com/tmoonlight/acecode/pull/250\n\n\n**Full Changelog**: https://github.com/tmoonlight/acecode/compare/v1.0.50...v1.0.51",
+      "notes": "1. 桌面端启动时优先恢复上次会话。等待期间可以切换会话、搜索或新建任务，旧会话恢复后不会打断当前操作。\n2. 修复“正在打开会话”遮罩有时按 Esc 无法取消的问题。旧版目录检查改到后台，减少启动等待。\n3. 修复 Linux Wayland 下任务栏和窗口可能显示默认图标的问题。\n4. 修正官方插件市场、主题工坊和手动反馈的服务地址，统一使用 HTTPS。自建服务保留原有路径。\r\n\r\n## What's Changed\n* 解决Linux wayland桌面环境中，任务栏和窗口图标不是程序图标是窗口管理器默认图标的问题。 by @xxNull-lsk in https://github.com/tmoonlight/acecode/pull/248\n* Keep startup responsive and restore official workshop and feedback routing by @shaohaozhi286 in https://github.com/tmoonlight/acecode/pull/249\n* Release v1.0.51 by @shaohaozhi286 in https://github.com/tmoonlight/acecode/pull/250\n\n\n**Full Changelog**: https://github.com/tmoonlight/acecode/compare/v1.0.50...v1.0.51",
       "packages": [
         {
           "file": "acecode-1.0.51-linux-arm64-update.zip",
