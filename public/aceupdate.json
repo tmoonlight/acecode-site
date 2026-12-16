@@ -7,7 +7,7 @@
       "tag": "v1.0.56",
       "published_at": "2026-12-16T14:47:55Z",
       "prerelease": false,
-      "notes": "## What's Changed\n* Improve desktop sign-in feedback and group slash commands by @shaohaozhi286 in https://github.com/tmoonlight/acecode/pull/257\n* Release v1.0.56 by @shaohaozhi286 in https://github.com/tmoonlight/acecode/pull/258\n\n\n**Full Changelog**: https://github.com/tmoonlight/acecode/compare/v1.0.55...v1.0.56",
+      "notes": "1. 设置中新增迁移功能，可从 Claude Code、Codex 和 OpenCode 导入模型、MCP、全局指令、技能、命令和会话，保留现有配置。\n2. 插件可提供登录按钮和独立配置页，敏感选项单独保存。专家管理技能支持设置自定义指令。\n3. 斜杠菜单优先显示项目技能，输入完整命令名时优先精确匹配。桌面登录成功后可直接关闭网页。\n\n## What's Changed\n* Improve desktop sign-in feedback and group slash commands by @shaohaozhi286 in https://github.com/tmoonlight/acecode/pull/257\n* Release v1.0.56 by @shaohaozhi286 in https://github.com/tmoonlight/acecode/pull/258\n\n\n**Full Changelog**: https://github.com/tmoonlight/acecode/compare/v1.0.55...v1.0.56\n",
       "packages": [
         {
           "file": "acecode-1.0.56-linux-arm64-update.zip",
