@@ -3,6 +3,28 @@
   "latest": "1.0.56",
   "releases": [
     {
+      "version": "1.0.57-pre.3",
+      "tag": "v1.0.57-pre.3",
+      "published_at": "2026-12-17T09:01:53Z",
+      "prerelease": true,
+      "notes": "测试版：设置 > 外观最下方可以自定义首页的背景、图标和标题，自定义图标可以调尺寸、裁成矩形、圆角矩形或圆形，图标也可以不显示；快捷键可以清空；对话里可以展开查看模型的思考过程；定时任务错过后会补跑一次、可以选登录账号的模型，电脑休眠后也不再漏跑。\n\n本预览版只提供 Windows x64 包。\n",
+      "packages": [
+        {
+          "file": "acecode-1.0.57-pre.3-windows-x64.zip",
+          "url": "https://acecodedownload.b-cdn.net/v1.0.57-pre.3/acecode-1.0.57-pre.3-windows-x64.zip",
+          "size": 29884910,
+          "sha256": "0a2b1054d56ebfcfde6f8198b750a53cc245f05b953490e2eae020619879f4d3",
+          "platform": "windows",
+          "arch": "x64",
+          "kind": "zip"
+        }
+      ],
+      "sums": {
+        "name": "SHA256SUMS.txt",
+        "url": "https://acecodedownload.b-cdn.net/v1.0.57-pre.3/SHA256SUMS.txt"
+      }
+    },
+    {
       "version": "1.0.57-pre.2",
       "tag": "v1.0.57-pre.2",
       "published_at": "2026-12-17T08:50:36Z",
