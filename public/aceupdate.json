@@ -3,6 +3,28 @@
   "latest": "1.0.56",
   "releases": [
     {
+      "version": "1.0.57-pre.4",
+      "tag": "v1.0.57-pre.4",
+      "published_at": "2026-12-20T04:34:16Z",
+      "prerelease": true,
+      "notes": "测试版：后台命令长时间没有输出时不再叫醒会话，首页任务建议在半小时没人聊天后停止刷新，减少没人操作时的 token 消耗；登录账号后首页任务建议固定用 luna，除非指定了摘要模型；消息通道默认只发最后一条回复，发 /verbose 可以改。此前预览版的改动也包含在内：首页的背景、图标和标题可以自定义，快捷键可以清空，对话里可以展开查看思考过程，定时任务错过后会补跑一次。\n\n本预览版只提供 Windows x64 包。\n",
+      "packages": [
+        {
+          "file": "acecode-1.0.57-pre.4-windows-x64.zip",
+          "url": "https://acecodedownload.b-cdn.net/v1.0.57-pre.4/acecode-1.0.57-pre.4-windows-x64.zip",
+          "size": 29896837,
+          "sha256": "c0c636be7c5985372c792c69995ea46c3b8ddbf3e78b25854b6944661723676f",
+          "platform": "windows",
+          "arch": "x64",
+          "kind": "zip"
+        }
+      ],
+      "sums": {
+        "name": "SHA256SUMS.txt",
+        "url": "https://acecodedownload.b-cdn.net/v1.0.57-pre.4/SHA256SUMS.txt"
+      }
+    },
+    {
       "version": "1.0.57-pre.3",
       "tag": "v1.0.57-pre.3",
       "published_at": "2026-12-17T09:01:53Z",
