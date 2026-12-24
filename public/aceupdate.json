@@ -7,7 +7,7 @@
       "tag": "v1.0.60",
       "published_at": "2026-12-24T02:32:51Z",
       "prerelease": false,
-      "notes": "## What's Changed\n* Fix macOS builds of the plugin icon cache by @shaohaozhi286 in https://github.com/tmoonlight/acecode/pull/260\n* Release v1.0.60 by @shaohaozhi286 in https://github.com/tmoonlight/acecode/pull/261\n\n\n**Full Changelog**: https://github.com/tmoonlight/acecode/compare/v1.0.59...v1.0.60",
+      "notes": "## 从 1.0.58 升级\n\n1. Linux 新增实验性电脑操控，支持 X11、XWayland 和 KDE KWin Wayland，改进文字输入、应用启动和桌面启动窗口显示。\n2. 插件页可显示插件自带图标，更新图标后及时刷新。修复了 macOS 版处理图标修改时间时的编译问题。\n\n## What's Changed\n* Fix macOS builds of the plugin icon cache by @shaohaozhi286 in https://github.com/tmoonlight/acecode/pull/260\n* Release v1.0.60 by @shaohaozhi286 in https://github.com/tmoonlight/acecode/pull/261\n\n\n**Full Changelog** https://github.com/tmoonlight/acecode/compare/v1.0.58...v1.0.60",
       "packages": [
         {
           "file": "acecode-1.0.60-linux-arm64-update.zip",
