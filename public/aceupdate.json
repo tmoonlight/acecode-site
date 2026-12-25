@@ -1,7 +1,191 @@
 {
   "schema_version": 1,
-  "latest": "1.0.61",
+  "latest": "1.0.62",
   "releases": [
+    {
+      "version": "1.0.62",
+      "tag": "v1.0.62",
+      "published_at": "2026-12-25T14:45:06Z",
+      "prerelease": false,
+      "notes": "## 从 1.0.61 升级\n\n1. 幻灯片支持多选、跨文稿复制粘贴，也可以在两页之间插入新页，或在放映时隐藏指定页面。\n2. 每轮回复结束后可查看这一轮消耗的 Token 和使用的模型。用量经过估算时会标明“约”。\n3. 点击 Word 预览页两侧的灰色区域后，可继续用 Page Up 和 Page Down 翻页。\n4. 插件目录支持在安装前显示官方插件图标。工坊未提供图标时，仍可显示已安装版本的图标。\n\n## What's Changed\n* Keep Word paging active and show official plugin icons before installation by @tmoonlight in https://github.com/tmoonlight/acecode/pull/264\n* Release v1.0.62 by @tmoonlight in https://github.com/tmoonlight/acecode/pull/265\n\n\n**Full Changelog**: https://github.com/tmoonlight/acecode/compare/v1.0.61...v1.0.62\n",
+      "packages": [
+        {
+          "file": "acecode-1.0.62-linux-arm64-update.zip",
+          "url": "https://acecodedownload.b-cdn.net/v1.0.62/acecode-1.0.62-linux-arm64-update.zip",
+          "size": 26211770,
+          "sha256": "cb77a19c2906fdd388b4ac7dbd84d754c77c4ab3d8999c15d62f4d058743cbde",
+          "platform": "linux",
+          "arch": "arm64",
+          "kind": "update"
+        },
+        {
+          "file": "acecode-1.0.62-linux-x64-update.zip",
+          "url": "https://acecodedownload.b-cdn.net/v1.0.62/acecode-1.0.62-linux-x64-update.zip",
+          "size": 25806273,
+          "sha256": "f9eae74e50dae890d1b79fed5788d1096978d8f6f33a3452d2b05cfb39e465f4",
+          "platform": "linux",
+          "arch": "x64",
+          "kind": "update"
+        },
+        {
+          "file": "ACECode-1.0.62-macos-arm64-update.zip",
+          "url": "https://acecodedownload.b-cdn.net/v1.0.62/ACECode-1.0.62-macos-arm64-update.zip",
+          "size": 33484155,
+          "sha256": "7fae0ff1167416aa86c859dae9531be483588b55eab279f5ce93fe97aad1db2e",
+          "platform": "macos",
+          "arch": "arm64",
+          "kind": "appzip"
+        },
+        {
+          "file": "ACECode-1.0.62-macos-arm64.dmg",
+          "url": "https://acecodedownload.b-cdn.net/v1.0.62/ACECode-1.0.62-macos-arm64.dmg",
+          "size": 36801253,
+          "sha256": "8981658521783ee6d0ead883ad1a90e12e0ce1c4ee6bcf23dc5da19c5b3e0675",
+          "platform": "macos",
+          "arch": "arm64",
+          "kind": "dmg"
+        },
+        {
+          "file": "ACECode-1.0.62-macos-arm64.pkg",
+          "url": "https://acecodedownload.b-cdn.net/v1.0.62/ACECode-1.0.62-macos-arm64.pkg",
+          "size": 33397413,
+          "sha256": "a4cf3e1935c9330cba1b7709a0da677df78e06551c71e4bb82ec1efde6851efd",
+          "platform": "macos",
+          "arch": "arm64",
+          "kind": "pkg"
+        },
+        {
+          "file": "ACECode-1.0.62-macos-x64-update.zip",
+          "url": "https://acecodedownload.b-cdn.net/v1.0.62/ACECode-1.0.62-macos-x64-update.zip",
+          "size": 34020961,
+          "sha256": "95c6c88cf2bca384a0d45212a32d00fd61b8be1cdae2e66b3ce2ef6dddd3ed32",
+          "platform": "macos",
+          "arch": "x64",
+          "kind": "appzip"
+        },
+        {
+          "file": "ACECode-1.0.62-macos-x64.dmg",
+          "url": "https://acecodedownload.b-cdn.net/v1.0.62/ACECode-1.0.62-macos-x64.dmg",
+          "size": 37587182,
+          "sha256": "156d0b9323101785184e31572296ee332446487542b6043e6dcc9689963e2bb8",
+          "platform": "macos",
+          "arch": "x64",
+          "kind": "dmg"
+        },
+        {
+          "file": "ACECode-1.0.62-macos-x64.pkg",
+          "url": "https://acecodedownload.b-cdn.net/v1.0.62/ACECode-1.0.62-macos-x64.pkg",
+          "size": 33933845,
+          "sha256": "f4879ed02e66b70db68c96c0c46631e0b29e8783fbcabec70d8e71b8e56c9b36",
+          "platform": "macos",
+          "arch": "x64",
+          "kind": "pkg"
+        },
+        {
+          "file": "ACECode-1.0.62-windows-arm64-setup.exe",
+          "url": "https://acecodedownload.b-cdn.net/v1.0.62/ACECode-1.0.62-windows-arm64-setup.exe",
+          "size": 32080896,
+          "sha256": "45997c540f80c69115424637b4cc6707d6a894262f8c3d0dae35c621e6c11d1b",
+          "platform": "windows",
+          "arch": "arm64",
+          "kind": "setup"
+        },
+        {
+          "file": "ACECode-1.0.62-windows-x64-setup.exe",
+          "url": "https://acecodedownload.b-cdn.net/v1.0.62/ACECode-1.0.62-windows-x64-setup.exe",
+          "size": 32128000,
+          "sha256": "32af8497e5f184609ef5f0a25061198b7ba19417c7fdc8cc52054939e9df8084",
+          "platform": "windows",
+          "arch": "x64",
+          "kind": "setup"
+        },
+        {
+          "file": "acecode-linux-arm64.tar.gz",
+          "url": "https://acecodedownload.b-cdn.net/v1.0.62/acecode-linux-arm64.tar.gz",
+          "size": 26128064,
+          "sha256": "52c16f17dbe5ea870aa490018bc93cd371042a6426b7bc5edbb908dbae25e8e4",
+          "platform": "linux",
+          "arch": "arm64",
+          "kind": "tar"
+        },
+        {
+          "file": "acecode-linux-armv7.tar.gz",
+          "url": "https://acecodedownload.b-cdn.net/v1.0.62/acecode-linux-armv7.tar.gz",
+          "size": 19624059,
+          "sha256": "7e0e46fdcae40a9f7520db6e9cd092735bf0a94133802f3fbcdb92652d66b2e1",
+          "platform": "linux",
+          "arch": "armv7",
+          "kind": "tar"
+        },
+        {
+          "file": "acecode-linux-deepin-arm64.tar.gz",
+          "url": "https://acecodedownload.b-cdn.net/v1.0.62/acecode-linux-deepin-arm64.tar.gz",
+          "size": 24581522,
+          "sha256": "71494cc5b5476f9e523b0b767ff19f5ad33e8a3c230ed321fc1d80da92a4160f",
+          "platform": "linux",
+          "arch": "arm64",
+          "kind": "oldtar"
+        },
+        {
+          "file": "acecode-linux-deepin-x64.tar.gz",
+          "url": "https://acecodedownload.b-cdn.net/v1.0.62/acecode-linux-deepin-x64.tar.gz",
+          "size": 24259764,
+          "sha256": "968b72a246d283add01ed0499f3a065d1fc78ccce6176521219d7627cb25eb94",
+          "platform": "linux",
+          "arch": "x64",
+          "kind": "oldtar"
+        },
+        {
+          "file": "acecode-linux-x64.tar.gz",
+          "url": "https://acecodedownload.b-cdn.net/v1.0.62/acecode-linux-x64.tar.gz",
+          "size": 25714485,
+          "sha256": "9bd9c435ba5729f791db07db346fb565925e126d033fe678277d589eb0aa9bb3",
+          "platform": "linux",
+          "arch": "x64",
+          "kind": "tar"
+        },
+        {
+          "file": "acecode-macos-arm64.tar.gz",
+          "url": "https://acecodedownload.b-cdn.net/v1.0.62/acecode-macos-arm64.tar.gz",
+          "size": 55054052,
+          "sha256": "b027275ecc8dc5bc2ebc57958336b3172160bf789bd8fa7de7b1f02f9713e486",
+          "platform": "macos",
+          "arch": "arm64",
+          "kind": "mactar"
+        },
+        {
+          "file": "acecode-macos-x64.tar.gz",
+          "url": "https://acecodedownload.b-cdn.net/v1.0.62/acecode-macos-x64.tar.gz",
+          "size": 56266025,
+          "sha256": "a9d962865929b6bc28e558c0200cd81ac3528ee5f8907946c4022fb08209d78f",
+          "platform": "macos",
+          "arch": "x64",
+          "kind": "mactar"
+        },
+        {
+          "file": "acecode-windows-arm64.zip",
+          "url": "https://acecodedownload.b-cdn.net/v1.0.62/acecode-windows-arm64.zip",
+          "size": 30235320,
+          "sha256": "8d9f2770941d86ac92e8dcb9517b7d0c74fb58a3aa251cd0a9e6e9315ceacf19",
+          "platform": "windows",
+          "arch": "arm64",
+          "kind": "zip"
+        },
+        {
+          "file": "acecode-windows-x64.zip",
+          "url": "https://acecodedownload.b-cdn.net/v1.0.62/acecode-windows-x64.zip",
+          "size": 30259927,
+          "sha256": "4848c70b2d09ed845ca82e96b6adbb3141f6cac6596ba69ed60cd90a411724b4",
+          "platform": "windows",
+          "arch": "x64",
+          "kind": "zip"
+        }
+      ],
+      "sums": {
+        "name": "SHA256SUMS.txt",
+        "url": "https://acecodedownload.b-cdn.net/v1.0.62/SHA256SUMS.txt"
+      }
+    },
     {
       "version": "1.0.61",
       "tag": "v1.0.61",
