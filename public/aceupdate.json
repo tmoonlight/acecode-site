@@ -7,7 +7,7 @@
       "tag": "v1.0.68",
       "published_at": "2026-12-31T09:05:25Z",
       "prerelease": false,
-      "notes": "**Full Changelog**: https://github.com/tmoonlight/acecode/compare/v1.0.67...v1.0.68",
+      "notes": "## 从 1.0.65 升级\n\n1. 新增元旦主题：首页有无人机编队和烟花。元旦期间更新后第一次打开会自动换上，不喜欢可以在首页右下角点「还原旧主题」。\n2. 侧栏右键可以删除会话，也可以多选后一起删除。\n3. Linux 版可以把右侧面板拉出成独立窗口；Deepin 上使用系统窗口边框，并修复退出时可能崩溃的问题。\n4. 修复 Office 文件正在保存时偶尔读取失败或卡住的问题。\n5. 修复分叉会话时停在更早位置的问题。\n6. 已安装的插件改为多栏显示。\n\n**Full Changelog**: https://github.com/tmoonlight/acecode/compare/v1.0.65...v1.0.68\n",
       "packages": [
         {
           "file": "acecode-1.0.68-linux-arm64-update.zip",
