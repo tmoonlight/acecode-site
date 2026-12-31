@@ -7,7 +7,7 @@
       "tag": "v1.0.69",
       "published_at": "2026-12-31T11:01:13Z",
       "prerelease": false,
-      "notes": "**Full Changelog**: https://github.com/tmoonlight/acecode/compare/v1.0.68...v1.0.69",
+      "notes": "## 从 1.0.68 升级\n\n修复元旦主题在部分电脑（尤其是 Mac）上看不到天上的烟花和无人机、只剩水里倒影的问题。\n\n元旦主题随 1.0.68 加入：元旦期间更新后第一次打开会自动换上，不喜欢可以在首页右下角点「还原旧主题」。\n\n**Full Changelog**: https://github.com/tmoonlight/acecode/compare/v1.0.68...v1.0.69\n",
       "packages": [
         {
           "file": "acecode-1.0.69-linux-arm64-update.zip",
