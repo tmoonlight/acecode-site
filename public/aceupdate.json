@@ -7,7 +7,7 @@
       "tag": "v1.0.71",
       "published_at": "2027-01-01T16:35:06Z",
       "prerelease": false,
-      "notes": "**Full Changelog**: https://github.com/tmoonlight/acecode/compare/v1.0.70...v1.0.71",
+      "notes": "## 从 1.0.70 升级\n\n1. 手机可以连接电脑了：点侧栏底部的手机图标，用手机上的 ACECode 扫码，就能在手机上派任务、看进度、批准操作，在家在外都能用。能连上 acecode.cc 时才显示这个图标。\n2. 没有界面的电脑，在终端运行 acecode daemon pair，也能扫码连接手机。\n3. 为手机看图片和视频提速：先看压缩版，需要时再取原件，视频边下边播。要等手机 App 更新后才会生效。\n\n安卓手机版在 [acemobile](https://github.com/tmoonlight/acemobile/releases) 下载。\n\n**Full Changelog**: https://github.com/tmoonlight/acecode/compare/v1.0.70...v1.0.71\n",
       "packages": [
         {
           "file": "acecode-1.0.71-linux-arm64-update.zip",
