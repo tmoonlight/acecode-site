@@ -7,7 +7,7 @@
       "tag": "v1.0.72",
       "published_at": "2027-01-01T19:26:46Z",
       "prerelease": false,
-      "notes": "**Full Changelog**: https://github.com/tmoonlight/acecode/compare/v1.0.71...v1.0.72",
+      "notes": "## 从 1.0.71 升级\n\n1. 用手机连接电脑，现在要先在电脑上登录 ACECode 账号，没登录时不显示二维码。手机不用登录，已经配对过的手机也不用重扫。\n2. 电脑退出登录后手机马上断开，重新登录就自动恢复。换成另一个账号时，原来的手机连不上，换回来才恢复。\n3. 没有界面的电脑，运行 acecode daemon pair 时会先给出一个网址，登录后把授权码粘贴回终端即可。1.0.71 的终端扫码不能登录，需要升级。\n4. 修复在旧版 Windows 控制台里二维码显示不全、扫不出来的问题。\n\n安卓手机版在 [acemobile](https://github.com/tmoonlight/acemobile/releases) 下载。\n\n**Full Changelog**: https://github.com/tmoonlight/acecode/compare/v1.0.71...v1.0.72\n",
       "packages": [
         {
           "file": "acecode-1.0.72-linux-arm64-update.zip",
