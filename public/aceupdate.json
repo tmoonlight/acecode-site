@@ -7,7 +7,7 @@
       "tag": "v1.0.70",
       "published_at": "2027-01-01T13:07:35Z",
       "prerelease": false,
-      "notes": "## What's Changed\n* Update project contact information in README by @tmoonlight in https://github.com/tmoonlight/acecode/pull/268\n\n\n**Full Changelog**: https://github.com/tmoonlight/acecode/compare/v1.0.69...v1.0.70",
+      "notes": "## 从 1.0.69 升级\n\n1. 侧栏的更新按钮现在会重新检查有没有更新的版本；检查失败时，仍可以安装已经下载好的版本。\n2. 修复关闭菜单、设置或全局搜索后，输入的文字顺序颠倒、光标丢失的问题。\n3. 修复拼音还没选字时发送消息或切换会话，可能整页报错的问题。\n4. 修复 Mac 和 Linux 上，很快结束的对话偶尔让所有会话一起卡住的问题。\n5. /advisor 可以使用登录账号自带的模型。\n6. 元旦主题：「2027」移到首页标题上方，并支持更多显卡显示烟花。\n\n**Full Changelog**: https://github.com/tmoonlight/acecode/compare/v1.0.69...v1.0.70\n",
       "packages": [
         {
           "file": "acecode-1.0.70-linux-arm64-update.zip",
